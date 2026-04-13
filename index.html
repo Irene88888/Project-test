@@ -202,6 +202,72 @@ body{background:var(--paper);font-family:'Noto Sans TC',sans-serif;color:var(--i
 #toast{position:fixed;bottom:24px;right:24px;padding:12px 20px;border-radius:12px;font-size:13px;font-weight:700;z-index:9999;opacity:0;transition:all .3s cubic-bezier(.175,.885,.32,1.275);pointer-events:none;color:#fff;box-shadow:0 4px 20px rgba(0,0,0,.2);}
 #toast.show{opacity:1;}
 .sec-lbl{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;justify-content:space-between;}
+
+/* ── 應付總表 ── */
+.ap-src-row{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:16px;}
+@media(max-width:900px){.ap-src-row{grid-template-columns:repeat(3,1fr);}}
+@media(max-width:560px){.ap-src-row{grid-template-columns:1fr 1fr;}}
+.ap-src{background:var(--card);border:1.5px dashed var(--border);border-radius:12px;padding:12px;cursor:pointer;transition:border-color .2s;position:relative;user-select:none;}
+.ap-src:hover{border-color:var(--sea);}
+.ap-src.loaded{border-style:solid;border-color:var(--sea);}
+.ap-src input[type=file]{display:none;}
+.ap-src-seq{font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:3px;}
+.ap-src-ico{font-size:16px;margin-bottom:3px;}
+.ap-src-nm{font-size:12px;font-weight:700;color:var(--ink);margin-bottom:2px;line-height:1.3;}
+.ap-src-st{font-size:10px;color:var(--muted);font-family:'DM Mono',monospace;}
+.ap-src.loaded .ap-src-st{color:var(--jade);}
+.ap-src-del{position:absolute;top:6px;right:6px;background:#fee2e2;color:var(--coral);border:none;border-radius:50%;width:16px;height:16px;font-size:9px;cursor:pointer;display:none;align-items:center;justify-content:center;}
+.ap-src.loaded .ap-src-del{display:flex;}
+.ap-gs-wrap{display:flex;flex-direction:column;gap:3px;margin-top:5px;}
+.ap-gs-inp{background:#f8fafc;border:1.5px solid var(--border);border-radius:7px;padding:4px 8px;color:var(--ink);font-size:10px;font-family:'DM Mono',monospace;width:100%;outline:none;}
+.ap-gs-inp:focus{border-color:var(--sea);}
+.ap-gs-btn{background:var(--sea);color:#fff;border:none;border-radius:6px;padding:4px 8px;font-size:10px;cursor:pointer;font-weight:700;}
+/* currency stack */
+.ap-cur-stack{display:flex;flex-direction:column;gap:8px;}
+.ap-cur-card{background:#f8fafc;border:1px solid var(--border);border-radius:10px;display:flex;overflow:hidden;}
+.ap-cur-bar{width:4px;flex-shrink:0;}
+.ap-cur-inner{flex:1;display:grid;grid-template-columns:200px 1fr;align-items:center;}
+@media(max-width:600px){.ap-cur-inner{grid-template-columns:1fr;}}
+.ap-cur-left{padding:12px 16px;border-right:1px solid var(--border);}
+.ap-cur-lbl{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px;}
+.ap-cur-total{font-family:'DM Mono',monospace;font-size:20px;font-weight:700;color:var(--ink);}
+.ap-cur-right{padding:10px 16px;display:flex;flex-direction:column;gap:4px;}
+.ap-cur-row{display:flex;justify-content:space-between;align-items:center;gap:12px;}
+.ap-cur-dept{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:4px;}
+.ap-cur-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;display:inline-block;}
+.ap-cur-amt{font-family:'DM Mono',monospace;font-size:12px;color:var(--ink);white-space:nowrap;}
+.ap-cur-pct{font-size:10px;color:var(--muted);min-width:32px;text-align:right;}
+/* sum section */
+.ap-sum{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:12px;}
+.ap-sum-hd{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;padding:11px 16px;border-bottom:1px solid var(--border);background:#f8fafc;}
+.ap-sum-ti{font-size:13px;font-weight:700;color:var(--ink);}
+.ap-sum-bd{padding:14px 16px;}
+/* filter panel */
+.ap-filter{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:12px;}
+.ap-filter-hd{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:11px 16px;border-bottom:1px solid var(--border);background:#f8fafc;}
+.ap-filter-ti{font-size:13px;font-weight:700;color:var(--ink);margin-right:4px;}
+.ap-filter-bd{padding:14px 16px;}
+.ap-sel{font-size:12px;padding:5px 10px;background:#f8fafc;color:var(--ink);border:1.5px solid var(--border);border-radius:8px;font-family:'Noto Sans TC',sans-serif;cursor:pointer;outline:none;}
+.ap-sel:focus{border-color:var(--sea);}
+/* detail table */
+.ap-det{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:16px;}
+.ap-det-hd{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid var(--border);background:#f8fafc;}
+.ap-ftb{padding:4px 12px;border-radius:20px;font-size:11px;border:1px solid var(--border);background:var(--card);color:var(--muted);cursor:pointer;font-family:'Noto Sans TC',sans-serif;font-weight:700;}
+.ap-ftb.on{background:var(--sea);color:#fff;border-color:var(--sea);}
+.ap-srch{display:flex;align-items:center;gap:5px;background:#f8fafc;border:1.5px solid var(--border);border-radius:8px;padding:4px 10px;margin-left:auto;}
+.ap-srch input{background:none;border:none;outline:none;color:var(--ink);font-size:11px;width:130px;font-family:'Noto Sans TC',sans-serif;}
+.ap-srch input::placeholder{color:var(--muted);}
+.ap-tw{max-height:400px;overflow-y:auto;}
+.ap-tw::-webkit-scrollbar{width:4px;}
+.ap-tw::-webkit-scrollbar-thumb{background:var(--border);border-radius:4px;}
+.ap-tbl{width:100%;border-collapse:collapse;font-size:12px;}
+.ap-tbl th{padding:8px 12px;text-align:left;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:#f8fafc;border-bottom:1px solid var(--border);white-space:nowrap;position:sticky;top:0;z-index:1;}
+.ap-tbl td{padding:8px 12px;border-bottom:0.5px solid var(--border);vertical-align:middle;white-space:nowrap;}
+.ap-tbl tr:hover td{background:#f8fafc;}
+.ap-num{font-family:'DM Mono',monospace;text-align:right;}
+.ap-pill{display:inline-flex;align-items:center;gap:2px;padding:2px 7px;border-radius:20px;font-size:10px;font-weight:700;}
+.ap-pr{background:#fee2e2;color:#991b1b;}.ap-pg{background:#dcfce7;color:#14532d;}.ap-py{background:#fef9c3;color:#92400e;}
+.ap-exb{display:flex;align-items:center;gap:8px;padding:10px 14px;border-top:1px solid var(--border);}
 </style>
 </head>
 <body>
@@ -346,6 +412,136 @@ body{background:var(--paper);font-family:'Noto Sans TC',sans-serif;color:var(--i
 <div class="scr" id="s-transfer">
   <!-- 訂單轉入管理：會計確認已簽核案件轉入 Payments -->
   <div id="transfer-pending"></div>
+</div>
+
+<div class="scr" id="s-aptotal">
+
+  <!-- 統計數字 -->
+  <div class="sg" style="margin-bottom:16px;" id="ap-stats">
+    <div class="st s4"><div class="stlbl">應付總筆數</div><div class="stval v4" id="ap-sv0">—</div><div class="stsub" id="ap-sb0">待上傳</div></div>
+    <div class="st s2"><div class="stlbl">逾期筆數</div><div class="stval v2" id="ap-sv1" style="animation:pulse 1.8s infinite">—</div><div class="stsub" id="ap-sb1">待上傳</div></div>
+    <div class="st s3"><div class="stlbl">當月帳款</div><div class="stval v3" id="ap-sv2">—</div><div class="stsub" id="ap-sb2">待上傳</div></div>
+    <div class="st s1"><div class="stlbl">已載入來源</div><div class="stval v1" id="ap-sv3">0 / 5</div><div class="stsub" id="ap-sb3">尚有來源未載入</div></div>
+  </div>
+
+  <!-- 五個資料來源 -->
+  <div class="sbox" style="padding:14px 16px;margin-bottom:12px;">
+    <div class="sbox-title" style="font-size:14px;margin-bottom:3px;">資料來源</div>
+    <div class="sbox-sub">上傳各部門 Excel，或連結 Google Sheet</div>
+    <div class="ap-src-row">
+      <div class="ap-src" id="ap-sc0" onclick="apTrig(0)">
+        <input type="file" id="ap-fi0" accept=".xlsx,.xls,.csv" onchange="apLoadXlsx(0,this)">
+        <button class="ap-src-del" onclick="apClrSrc(event,0)">✕</button>
+        <div class="ap-src-seq">來源 01</div><div class="ap-src-ico">📦</div>
+        <div class="ap-src-nm">貿易<br>應付上傳</div>
+        <div class="ap-src-st" id="ap-ss0">點擊上傳 Excel</div>
+      </div>
+      <div class="ap-src" id="ap-sc1" onclick="apTrig(1)">
+        <input type="file" id="ap-fi1" accept=".xlsx,.xls,.csv" onchange="apLoadXlsx(1,this)">
+        <button class="ap-src-del" onclick="apClrSrc(event,1)">✕</button>
+        <div class="ap-src-seq">來源 02</div><div class="ap-src-ico">🚢</div>
+        <div class="ap-src-nm">船務<br>應付上傳</div>
+        <div class="ap-src-st" id="ap-ss1">點擊上傳 Excel</div>
+      </div>
+      <div class="ap-src" id="ap-sc2" onclick="apTrig(2)">
+        <input type="file" id="ap-fi2" accept=".xlsx,.xls,.csv" onchange="apLoadXlsx(2,this)">
+        <button class="ap-src-del" onclick="apClrSrc(event,2)">✕</button>
+        <div class="ap-src-seq">來源 03</div><div class="ap-src-ico">🐟</div>
+        <div class="ap-src-nm">大漁<br>應付上傳</div>
+        <div class="ap-src-st" id="ap-ss2">點擊上傳 Excel</div>
+      </div>
+      <div class="ap-src" id="ap-sc3" style="border-color:#bae6fd;cursor:default;">
+        <button class="ap-src-del" onclick="apClrSrc(event,3)">✕</button>
+        <div class="ap-src-seq" style="color:var(--sea);">來源 04</div><div class="ap-src-ico">📋</div>
+        <div class="ap-src-nm">案件通知<br><span style="font-size:9px;color:var(--sea);font-weight:400;">Google Sheet</span></div>
+        <div class="ap-src-st" id="ap-ss3">待連線</div>
+        <div class="ap-gs-wrap">
+          <input class="ap-gs-inp" id="ap-gsUrl" placeholder="Google Sheet 網址">
+          <button class="ap-gs-btn" onclick="apLoadGSheet()">🔗 載入</button>
+        </div>
+      </div>
+      <div class="ap-src" id="ap-sc4" onclick="apTrig(4)">
+        <input type="file" id="ap-fi4" accept=".xlsx,.xls,.csv" onchange="apLoadXlsx(4,this)">
+        <button class="ap-src-del" onclick="apClrSrc(event,4)">✕</button>
+        <div class="ap-src-seq">來源 05</div><div class="ap-src-ico">✏️</div>
+        <div class="ap-src-nm">人工預估<br>費用</div>
+        <div class="ap-src-st" id="ap-ss4">點擊上傳 Excel</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 應付總額 -->
+  <div class="ap-sum">
+    <div class="ap-sum-hd">
+      <div class="ap-sum-ti">應付總額</div>
+      <span style="font-size:11px;color:var(--muted);" id="ap-total-cnt"></span>
+    </div>
+    <div class="ap-sum-bd" id="ap-bd0"><div class="empty"><span class="eico">📄</span>上傳資料後顯示</div></div>
+  </div>
+
+  <!-- 逾期帳款 -->
+  <div class="ap-sum">
+    <div class="ap-sum-hd">
+      <div class="ap-sum-ti" style="color:var(--coral);">⚠️ 逾期帳款</div>
+      <span style="font-size:11px;font-family:'DM Mono',monospace;color:var(--coral);" id="ap-ov-cnt"></span>
+    </div>
+    <div class="ap-sum-bd" id="ap-bd1"><div class="empty"><span class="eico">📄</span>上傳資料後顯示</div></div>
+  </div>
+
+  <!-- 當月帳款 -->
+  <div class="ap-sum">
+    <div class="ap-sum-hd">
+      <div class="ap-sum-ti" style="color:var(--gold);">📅 當月帳款</div>
+      <span style="font-size:11px;font-family:'DM Mono',monospace;color:var(--gold);" id="ap-mo-cnt"></span>
+    </div>
+    <div class="ap-sum-bd" id="ap-bd2"><div class="empty"><span class="eico">📄</span>上傳資料後顯示</div></div>
+  </div>
+
+  <!-- 篩選檢視 -->
+  <div class="ap-filter">
+    <div class="ap-filter-hd">
+      <div class="ap-filter-ti">篩選檢視</div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+        <label style="font-size:11px;color:var(--muted);font-weight:700;">部門</label><select class="ap-sel" id="ap-fDept" onchange="apRenderFilter()"><option value="">全部</option></select>
+        <label style="font-size:11px;color:var(--muted);font-weight:700;">狀態</label><select class="ap-sel" id="ap-fStat" onchange="apRenderFilter()"><option value="">全部</option></select>
+        <label style="font-size:11px;color:var(--muted);font-weight:700;">月份</label><select class="ap-sel" id="ap-fMon"  onchange="apRenderFilter()"><option value="">全部</option></select>
+        <label style="font-size:11px;color:var(--muted);font-weight:700;">類別</label><select class="ap-sel" id="ap-fCat"  onchange="apRenderFilter()"><option value="">全部</option></select>
+        <label style="font-size:11px;color:var(--muted);font-weight:700;">幣別</label>
+        <select class="ap-sel" id="ap-fCur" onchange="apRenderFilter()">
+          <option value="">全部</option><option>NTD</option><option>USD</option><option>JPY</option><option>EUR</option><option>ZAR</option>
+        </select>
+      </div>
+    </div>
+    <div class="ap-filter-bd" id="ap-bd3"><div class="empty"><span class="eico">🔍</span>上傳資料後顯示</div></div>
+  </div>
+
+  <!-- 明細表 -->
+  <div class="ap-det">
+    <div class="ap-det-hd">
+      <span style="font-size:13px;font-weight:700;">帳款明細</span>
+      <button class="ap-ftb on" onclick="apSetTab('all',this)">全部</button>
+      <button class="ap-ftb" onclick="apSetTab('逾期',this)">⚠ 逾期</button>
+      <button class="ap-ftb" onclick="apSetTab('應付',this)">✓ 應付</button>
+      <button class="ap-ftb" onclick="apSetTab('案件通知',this)">📋 案件</button>
+      <div class="ap-srch">🔍<input type="text" placeholder="搜尋備註、類別…" oninput="apDoSearch(this.value)"></div>
+      <span style="color:var(--muted);font-size:11px;margin-left:4px;"><span id="ap-rcnt">0</span> 筆</span>
+    </div>
+    <div class="ap-tw">
+      <table class="ap-tbl">
+        <thead><tr>
+          <th>來源</th><th>部門</th><th>狀態</th><th>付款日</th><th>類別</th><th>備註</th>
+          <th class="ap-num">NTD</th><th class="ap-num">USD</th><th class="ap-num">JPY</th><th class="ap-num">EUR</th><th class="ap-num">ZAR</th>
+        </tr></thead>
+        <tbody id="ap-tbody"></tbody>
+      </table>
+    </div>
+    <div class="ap-exb">
+      <button class="btn-sq" style="font-size:12px;padding:8px 16px;" onclick="apExport()">⬇ 匯出 Excel</button>
+      <button class="btn-cl" style="font-size:12px;padding:8px 14px;" onclick="apCopySum()">📋 複製摘要</button>
+      <span style="color:var(--muted);font-size:11px;margin-left:auto;">顯示 <span id="ap-fcnt">0</span> / <span id="ap-tcnt">0</span> 筆</span>
+    </div>
+  </div>
+
 </div>
 
 <div class="scr" id="s-payments">
@@ -743,13 +939,13 @@ function logout(){
 function buildNav(){
   var role=curUser.role;
   var tabs=role==='boss'
-    ?[{i:'dash',l:'📊 總覽'},{i:'records',l:'📋 案件總表'},{i:'approval',l:'✅ 待簽核',p:true},{i:'daily',l:'🗓️ 收付日曆'},{i:'payments',l:'💰 款項管理'},{i:'log',l:'🔍 Log'},{i:'admin',l:'⚙️ 後台'}]
+    ?[{i:'dash',l:'📊 總覽'},{i:'records',l:'📋 案件總表'},{i:'approval',l:'✅ 待簽核',p:true},{i:'daily',l:'🗓️ 收付日曆'},{i:'payments',l:'💰 款項管理'},{i:'aptotal',l:'💳 應付總表'},{i:'log',l:'🔍 Log'},{i:'admin',l:'⚙️ 後台'}]
     :role==='admin'
-    ?[{i:'dash',l:'📊 總覽'},{i:'records',l:'📋 案件總表'},{i:'daily',l:'🗓️ 收付日曆'},{i:'payments',l:'💰 款項管理'},{i:'log',l:'🔍 Log'},{i:'admin',l:'⚙️ 後台'}]
+    ?[{i:'dash',l:'📊 總覽'},{i:'records',l:'📋 案件總表'},{i:'daily',l:'🗓️ 收付日曆'},{i:'payments',l:'💰 款項管理'},{i:'aptotal',l:'💳 應付總表'},{i:'log',l:'🔍 Log'},{i:'admin',l:'⚙️ 後台'}]
     :role==='staff'
     ?[{i:'dash',l:'📊 總覽'},{i:'records',l:'📋 我的案件'},{i:'profile',l:'🔑 我的帳號'}]
     :role==='finance'
-    ?[{i:'dash',l:'📊 總覽'},{i:'records',l:'📋 案件列表'},{i:'transfer',l:'💳 訂單轉入管理'},{i:'daily',l:'🗓️ 收付日曆'},{i:'payments',l:'💰 款項管理'},{i:'log',l:'🔍 Log'}]
+    ?[{i:'dash',l:'📊 總覽'},{i:'records',l:'📋 案件列表'},{i:'transfer',l:'💳 訂單轉入管理'},{i:'daily',l:'🗓️ 收付日曆'},{i:'payments',l:'💰 款項管理'},{i:'aptotal',l:'💳 應付總表'},{i:'log',l:'🔍 Log'}]
     :[{i:'dash',l:'📊 總覽'},{i:'records',l:'📋 案件列表'},{i:'daily',l:'🗓️ 收付日曆'},{i:'log',l:'🔍 Log'}];
   document.getElementById('ntabs').innerHTML=tabs.map(function(t){
     return '<div class="nav-tab'+(t.i==='dash'?' on':'')+'" id="nt-'+t.i+'" data-tabid="'+t.i+'" onclick="goTabEl(this)">'
@@ -2331,6 +2527,7 @@ function goTab(id){
   if(t)t.classList.add('on');
   if(id==='admin')renderAdmin();
   if(id==='log')renderLog();
+  if(id==='aptotal'){ /* AP total tab – no auto-load needed */ }
   if(id==='daily'){
     loadPayments(renderDaily); // 每次進入都重新載入最新資料
   }
@@ -2359,6 +2556,329 @@ function toast(msg,bg){
 }
 try{var sv=localStorage.getItem('tl');if(sv)logs=JSON.parse(sv);}catch(e){}
 // setInterval 在登入後才啟動（在 login() 裡呼叫）
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+// ══════════════════════════════════════════════════════
+//  應付總表模組
+// ══════════════════════════════════════════════════════
+var AP_SRC    = ['貿易','船務','大漁','案件','人工預估'];
+var AP_SRCC   = ['#0369a1','#16a34a','#d97706','#0284c7','#7c3aed'];
+var AP_CURS   = ['NTD','USD','JPY','EUR','ZAR'];
+var AP_CSYM   = {NTD:'NT$',USD:'US$',JPY:'¥',EUR:'€',ZAR:'R'};
+var AP_CCLR   = {NTD:'#0369a1',USD:'#16a34a',JPY:'#d97706',EUR:'#7c3aed',ZAR:'#dc2626'};
+var AP_DPAL   = ['#0369a1','#16a34a','#d97706','#7c3aed','#dc2626','#0284c7','#14532d','#64748b'];
+
+var apSrcRows = [[],[],[],[],[]];
+var apAllRows = [], apTabF = 'all', apSrchQ = '';
+
+function apTrig(i){ document.getElementById('ap-fi'+i).click(); }
+
+function apClrSrc(e,i){
+  e.stopPropagation();
+  apSrcRows[i]=[];
+  apSetSt(i, i===3?'待連線':'點擊上傳 Excel', false);
+  if(i!==3) document.getElementById('ap-fi'+i).value='';
+  apRebuild();
+}
+function apSetSt(i,txt,ok){
+  document.getElementById('ap-ss'+i).textContent=txt;
+  ok ? document.getElementById('ap-sc'+i).classList.add('loaded')
+     : document.getElementById('ap-sc'+i).classList.remove('loaded');
+}
+
+function apLoadXlsx(idx,input){
+  var f=input.files[0]; if(!f) return;
+  apSetSt(idx,'讀取中…',false);
+  var r=new FileReader();
+  r.onload=function(e){
+    try{
+      var wb=XLSX.read(e.target.result,{type:'array'});
+      var rowArr=[];
+      wb.SheetNames.forEach(function(sn){
+        rowArr=rowArr.concat(apParseRaw(XLSX.utils.sheet_to_json(wb.Sheets[sn],{header:1,defval:null}),idx));
+      });
+      apSrcRows[idx]=rowArr;
+      apSetSt(idx, rowArr.length?rowArr.length+' 筆已載入':'⚠ 未偵測到格式', rowArr.length>0);
+      apRebuild();
+    }catch(err){ apSetSt(idx,'格式錯誤',false); }
+    input.value='';
+  };
+  r.readAsArrayBuffer(f);
+}
+
+async function apLoadGSheet(){
+  var raw=document.getElementById('ap-gsUrl').value.trim(); if(!raw) return;
+  var m=raw.match(/\/d\/([a-zA-Z0-9_-]+)/); if(!m) return;
+  var sid=m[1], gid=(raw.match(/gid=(\d+)/)||[,'0'])[1];
+  apSetSt(3,'載入中…',false);
+  var csvParse=function(txt){
+    return txt.split('\n').map(function(l){
+      var c=[],cur='',inQ=false;
+      for(var ch of l){if(ch==='"')inQ=!inQ;else if(ch===','&&!inQ){c.push(cur.trim());cur='';}else cur+=ch;}
+      c.push(cur.trim()); return c;
+    });
+  };
+  try{
+    var resp=await fetch('https://docs.google.com/spreadsheets/d/'+sid+'/export?format=csv&gid='+gid);
+    if(!resp.ok)throw 0;
+    var txt=await resp.text(); if(txt.trim().startsWith('<'))throw 0;
+    var rr=apParseRaw(csvParse(txt),3);
+    apSrcRows[3]=rr; apSetSt(3,rr.length?rr.length+' 筆已載入':'⚠ 格式未符',rr.length>0); apRebuild(); return;
+  }catch(e){}
+  try{
+    var resp2=await fetch('https://docs.google.com/spreadsheets/d/'+sid+'/gviz/tq?tqx=out:json&gid='+gid);
+    var json=JSON.parse((await resp2.text()).replace(/^[^(]+\(|\);?\s*$/g,''));
+    var cols=json.table.cols.map(function(c){return c.label||'';});
+    var data=[cols].concat(json.table.rows.map(function(row){return row.c.map(function(cell){return cell?cell.v:''});}));
+    var rr2=apParseRaw(data,3);
+    apSrcRows[3]=rr2; apSetSt(3,rr2.length?rr2.length+' 筆已載入':'⚠ 格式未符',rr2.length>0); apRebuild();
+  }catch(e2){ apSetSt(3,'❌ 請設為公開共用',false); toast('⚠ 請至 Google Sheet → 共用 → 任何人皆可檢視','#dc2626'); }
+}
+
+function apParseRaw(raw,srcIdx){
+  var hdr=-1;
+  for(var i=0;i<Math.min(raw.length,15);i++){
+    var s=(raw[i]||[]).map(function(c){return String(c||'').trim();});
+    if((s[0]==='部門'||s[0]==='部门')&&s.some(function(x){return x==='付款日';})){hdr=i;break;}
+  }
+  if(hdr<0)return[];
+  var H=(raw[hdr]||[]).map(function(c){return String(c||'').trim();});
+  var ci=function(n){return H.findIndex(function(x){return x===n;});};
+  var iStat=ci('狀態')>=0?ci('狀態'):ci('分類');
+  var iPD=ci('付款日'),iCat=ci('類別'),iNote=ci('備註');
+  var iN=ci('NTD'),iU=ci('USD'),iJ=ci('JPY'),iE=ci('EUR'),iZ=ci('ZAR');
+  if(iPD<0||iN<0)return[];
+  var now2=new Date();var result=[];
+  for(var i2=hdr+1;i2<raw.length;i2++){
+    var r=raw[i2]||[];
+    var dept=String(r[0]||'').trim();
+    var stat=String(r[iStat>=0?iStat:1]||'').trim();
+    if(!dept||dept==='部門'||dept==='部门')continue;
+    if(['逾期','應付','案件通知'].indexOf(stat)<0)continue;
+    var pd=apPDate(r[iPD]);
+    var ntd=apToN(r[iN]),usd=apToN(iU>=0?r[iU]:null),jpy=apToN(iJ>=0?r[iJ]:null);
+    var eur=apToN(iE>=0?r[iE]:null),zar=apToN(iZ>=0?r[iZ]:null);
+    if(ntd+usd+jpy+eur+zar===0)continue;
+    var isM=pd&&pd.getFullYear()===now2.getFullYear()&&pd.getMonth()===now2.getMonth();
+    result.push({srcIdx:srcIdx,srcName:AP_SRC[srcIdx],dept:dept,stat:stat,payDate:pd,
+      cat:String(r[iCat>=0?iCat:3]||'').trim(),note:String(r[iNote>=0?iNote:4]||'').trim(),
+      ntd:ntd,usd:usd,jpy:jpy,eur:eur,zar:zar,isM:isM});
+  }
+  return result;
+}
+function apPDate(v){
+  if(!v)return null;
+  if(v instanceof Date)return isNaN(v)?null:v;
+  if(typeof v==='number'){try{var d=XLSX.SSF.parse_date_code(v);return d?new Date(d.y,d.m-1,d.d):null;}catch(e){return null;}}
+  var s=String(v).trim();
+  if(/^\d{8}$/.test(s))return new Date(s.slice(0,4),+s.slice(4,6)-1,+s.slice(6,8));
+  var d=new Date(s);return isNaN(d)?null:d;
+}
+function apToN(v){if(v===null||v===undefined||v==='')return 0;var n=parseFloat(String(v).replace(/[,¥$\s]/g,''));return isNaN(n)?0:n;}
+function apFmtAmt(n,cur){if(!n||n===0)return '—';return (AP_CSYM[cur]||'')+(Math.round(n)).toLocaleString('zh-TW');}
+function apFmtDate(d){if(!d)return '—';try{return d.toLocaleDateString('zh-TW');}catch(e){return '—';}}
+function apUniq(arr){var seen={},out=[];arr.forEach(function(v){if(v!==undefined&&v!==null&&!seen[v]){seen[v]=1;out.push(v);}});return out;}
+function apGetDepts(r){return apUniq(r.map(function(x){return x.dept;})).sort();}
+
+function apRebuild(){
+  apAllRows=apSrcRows.reduce(function(a,b){return a.concat(b);},[]);
+  var ld=apSrcRows.filter(function(a){return a.length>0;}).length;
+  document.getElementById('ap-sv3').textContent=ld+' / 5';
+  document.getElementById('ap-sb3').textContent=ld===5?'全部來源已載入':'尚有 '+(5-ld)+' 個未載入';
+  if(!apAllRows.length){
+    ['ap-sv0','ap-sv1','ap-sv2'].forEach(function(id){document.getElementById(id).textContent='—';});
+    return;
+  }
+  var ov=apAllRows.filter(function(r){return r.stat==='逾期';});
+  var mo=apAllRows.filter(function(r){return r.isM;});
+  document.getElementById('ap-sv0').textContent=apAllRows.length;
+  document.getElementById('ap-sb0').textContent='來自 '+ld+' 個來源';
+  document.getElementById('ap-sv1').textContent=ov.length;
+  document.getElementById('ap-sb1').textContent=Math.round(ov.length/apAllRows.length*100)+'% 逾期';
+  document.getElementById('ap-sv2').textContent=mo.length;
+  document.getElementById('ap-sb2').textContent=new Date().toLocaleDateString('zh-TW',{year:'numeric',month:'long'});
+  document.getElementById('ap-total-cnt').textContent=apAllRows.length+' 筆';
+  document.getElementById('ap-ov-cnt').textContent=ov.length+' 筆';
+  document.getElementById('ap-mo-cnt').textContent=mo.length+' 筆';
+  apRenderSum('ap-bd0',apAllRows);
+  apRenderSum('ap-bd1',ov);
+  apRenderSum('ap-bd2',mo);
+  apFillSelects();
+  apRenderFilter();
+  apRenderTbl();
+}
+
+function apRenderSum(bdId,rowSet){
+  var el=document.getElementById(bdId);
+  if(!rowSet.length){el.innerHTML='<div class="empty"><span class="eico">📄</span>無資料</div>';return;}
+  var depts=apGetDepts(rowSet);
+  var curStats=AP_CURS.map(function(cur){
+    var total=rowSet.reduce(function(s,r){return s+(r[cur.toLowerCase()]||0);},0);
+    if(!total)return null;
+    var byDept=depts.map(function(d){
+      return {dept:d,amt:rowSet.filter(function(r){return r.dept===d;}).reduce(function(s,r){return s+(r[cur.toLowerCase()]||0);},0)};
+    }).filter(function(x){return x.amt>0;}).sort(function(a,b){return b.amt-a.amt;});
+    return{cur:cur,total:total,byDept:byDept};
+  }).filter(Boolean);
+  if(!curStats.length){el.innerHTML='<div class="empty"><span class="eico">📄</span>無金額資料</div>';return;}
+  var html='<div class="ap-cur-stack">';
+  curStats.forEach(function(cs){
+    var c=cs.cur,tot=cs.total,bd=cs.byDept;
+    var deptRows='';
+    bd.forEach(function(x){
+      var pct=tot>0?Math.round(x.amt/tot*100):0;
+      var di=depts.indexOf(x.dept);
+      var clr=AP_DPAL[di>=0?di%AP_DPAL.length:0];
+      deptRows+='<div class="ap-cur-row">'
+        +'<span class="ap-cur-dept"><span class="ap-cur-dot" style="background:'+clr+'"></span>'+x.dept+'</span>'
+        +'<span style="display:flex;align-items:center;gap:8px;">'
+          +'<span class="ap-cur-amt">'+apFmtAmt(x.amt,c)+'</span>'
+          +'<span class="ap-cur-pct">'+pct+'%</span>'
+        +'</span>'
+        +'</div>';
+    });
+    html+='<div class="ap-cur-card">'
+      +'<div class="ap-cur-bar" style="background:'+AP_CCLR[c]+'"></div>'
+      +'<div class="ap-cur-inner">'
+        +'<div class="ap-cur-left">'
+          +'<div class="ap-cur-lbl" style="color:'+AP_CCLR[c]+'">'+c+'</div>'
+          +'<div class="ap-cur-total">'+apFmtAmt(tot,c)+'</div>'
+        +'</div>'
+        +'<div class="ap-cur-right">'+deptRows+'</div>'
+      +'</div>'
+    +'</div>';
+  });
+  html+='</div>';
+  el.innerHTML=html;
+}
+
+function apFillSelects(){
+  apFill('ap-fDept',apUniq(apAllRows.map(function(r){return r.dept;})).sort());
+  apFill('ap-fStat',apUniq(apAllRows.map(function(r){return r.stat;})));
+  apFill('ap-fCat',apUniq(apAllRows.map(function(r){return r.cat;}).filter(Boolean)).sort());
+  var months=apUniq(apAllRows.filter(function(r){return r.payDate;}).map(function(r){
+    var d=r.payDate;return d.getFullYear()+'/'+(d.getMonth()+1).toString().padStart(2,'0');
+  })).sort();
+  apFill('ap-fMon',months);
+}
+function apFill(id,vals){
+  var el=document.getElementById(id);var cv=el.value;
+  el.innerHTML='<option value="">全部</option>'+vals.map(function(v){return'<option>'+v+'</option>';}).join('');
+  if(vals.indexOf(cv)>=0)el.value=cv;
+}
+function apRenderFilter(){
+  var rowSet=apAllRows;
+  var dept=document.getElementById('ap-fDept').value;
+  var stat=document.getElementById('ap-fStat').value;
+  var mon=document.getElementById('ap-fMon').value;
+  var cat=document.getElementById('ap-fCat').value;
+  var cur=document.getElementById('ap-fCur').value;
+  if(dept)rowSet=rowSet.filter(function(r){return r.dept===dept;});
+  if(stat)rowSet=rowSet.filter(function(r){return r.stat===stat;});
+  if(mon)rowSet=rowSet.filter(function(r){
+    if(!r.payDate)return false;
+    var d=r.payDate;return d.getFullYear()+'/'+(d.getMonth()+1).toString().padStart(2,'0')===mon;
+  });
+  if(cat)rowSet=rowSet.filter(function(r){return r.cat===cat;});
+  if(cur)rowSet=rowSet.filter(function(r){return (r[cur.toLowerCase()]||0)>0;});
+  apRenderSum('ap-bd3',rowSet);
+}
+function apSetTab(v,btn){
+  apTabF=v;
+  document.querySelectorAll('.ap-ftb').forEach(function(b){b.classList.remove('on');});
+  btn.classList.add('on');
+  apRenderTbl();
+}
+function apDoSearch(v){apSrchQ=v.toLowerCase();apRenderTbl();}
+function apRenderTbl(){
+  var rowSet=[].concat(apAllRows);
+  if(apTabF!=='all')rowSet=rowSet.filter(function(r){return r.stat===apTabF;});
+  if(apSrchQ)rowSet=rowSet.filter(function(r){
+    return [r.note,r.cat,r.dept,r.srcName].some(function(s){return s.toLowerCase().indexOf(apSrchQ)>=0;});
+  });
+  rowSet.sort(function(a,b){
+    if(a.stat==='逾期'&&b.stat!=='逾期')return -1;
+    if(a.stat!=='逾期'&&b.stat==='逾期')return 1;
+    return (a.payDate?a.payDate.getTime():9e15)-(b.payDate?b.payDate.getTime():9e15);
+  });
+  document.getElementById('ap-rcnt').textContent=rowSet.length;
+  document.getElementById('ap-fcnt').textContent=rowSet.length;
+  document.getElementById('ap-tcnt').textContent=apAllRows.length;
+  var tbody=document.getElementById('ap-tbody');
+  if(!rowSet.length){
+    tbody.innerHTML='<tr><td colspan="11" style="text-align:center;padding:24px;color:var(--muted);">無符合資料</td></tr>';return;
+  }
+  var scls=function(s){return s==='逾期'?'ap-pr':s==='應付'?'ap-pg':'ap-py';};
+  var sico=function(s){return s==='逾期'?'⚠':s==='應付'?'✓':'📋';};
+  tbody.innerHTML=rowSet.map(function(r){
+    var sc=AP_SRCC[r.srcIdx]||'#64748b';
+    var monoStyle='font-family:"DM Mono",monospace;';
+    return '<tr>'
+      +'<td><span style="display:inline-block;padding:1px 6px;border-radius:20px;font-size:9px;font-weight:700;background:'+sc+'22;color:'+sc+';border:1px solid '+sc+'44;">'+r.srcName+'</span></td>'
+      +'<td style="font-weight:700;color:var(--ink);">'+r.dept+'</td>'
+      +'<td><span class="ap-pill '+scls(r.stat)+'">'+sico(r.stat)+' '+r.stat+'</span></td>'
+      +'<td style="font-family:\'DM Mono\',monospace;font-size:11px;color:'+(r.stat==='逾期'?'var(--coral)':'var(--muted)')+';">'+apFmtDate(r.payDate)+'</td>'
+      +'<td style="color:var(--sea);">'+(r.cat||'—')+'</td>'
+      +'<td style="color:var(--muted);max-width:180px;overflow:hidden;text-overflow:ellipsis;" title="'+(r.note||'')+'">'+(r.note||'—')+'</td>'
+      +'<td class="ap-num">'+(r.ntd?'<span style="'+monoStyle+'">NT$'+(Math.round(r.ntd)).toLocaleString('zh-TW')+'</span>':'—')+'</td>'
+      +'<td class="ap-num" style="color:var(--jade);">'+(r.usd?'<span style="'+monoStyle+'">US$'+(Math.round(r.usd)).toLocaleString('zh-TW')+'</span>':'—')+'</td>'
+      +'<td class="ap-num" style="color:var(--gold);">'+(r.jpy?'<span style="'+monoStyle+'">¥'+(Math.round(r.jpy)).toLocaleString('zh-TW')+'</span>':'—')+'</td>'
+      +'<td class="ap-num" style="color:#7c3aed;">'+(r.eur?'<span style="'+monoStyle+'">€'+(Math.round(r.eur)).toLocaleString('zh-TW')+'</span>':'—')+'</td>'
+      +'<td class="ap-num" style="color:var(--coral);">'+(r.zar?'<span style="'+monoStyle+'">R'+(Math.round(r.zar)).toLocaleString('zh-TW')+'</span>':'—')+'</td>'
+      +'</tr>';
+  }).join('');
+}
+
+function apExport(){
+  if(!apAllRows.length){toast('⚠ 尚無資料','#dc2626');return;}
+  var wb=XLSX.utils.book_new();
+  var dm={};
+  apAllRows.forEach(function(r){
+    if(!dm[r.dept])dm[r.dept]={ntd:0,usd:0,jpy:0,eur:0,zar:0};
+    ['ntd','usd','jpy','eur','zar'].forEach(function(k){dm[r.dept][k]+=r[k];});
+  });
+  var deptRows=Object.keys(dm).map(function(d){var v=dm[d];return[d,v.ntd||'',v.usd||'',v.jpy||'',v.eur||'',v.zar||''];});
+  var totRow=['總計',
+    apAllRows.reduce(function(s,r){return s+r.ntd;},0)||'',
+    apAllRows.reduce(function(s,r){return s+r.usd;},0)||'',
+    apAllRows.reduce(function(s,r){return s+r.jpy;},0)||'',
+    apAllRows.reduce(function(s,r){return s+r.eur;},0)||'',
+    apAllRows.reduce(function(s,r){return s+r.zar;},0)||'',
+  ];
+  var s1=[['應付總表','','','','',''],['更新',new Date().toLocaleString('zh-TW'),'','','',''],
+    [],'部門,NTD,USD,JPY,EUR,ZAR'.split(',')
+  ].concat(deptRows).concat([[],totRow]);
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(s1),'部門摘要');
+
+  var ovRows=apAllRows.filter(function(r){return r.stat==='逾期';}).map(function(r){
+    return[r.srcName,r.dept,apFmtDate(r.payDate),r.cat,r.note,r.ntd||'',r.usd||'',r.jpy||'',r.eur||'',r.zar||''];
+  });
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['逾期明細'],'來源,部門,付款日,類別,備註,NTD,USD,JPY,EUR,ZAR'.split(',')].concat(ovRows)),'逾期明細');
+
+  var allRows2=apAllRows.map(function(r){
+    return[r.srcName,r.dept,r.stat,apFmtDate(r.payDate),r.cat,r.note,r.ntd||'',r.usd||'',r.jpy||'',r.eur||'',r.zar||''];
+  });
+  XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([['全部明細'],'來源,部門,狀態,付款日,類別,備註,NTD,USD,JPY,EUR,ZAR'.split(',')].concat(allRows2)),'全部明細');
+
+  XLSX.writeFile(wb,'應付總表_'+new Date().toLocaleDateString('zh-TW').replace(/\//g,'')+'.xlsx');
+  toast('✅ Excel 匯出成功','#16a34a');
+}
+
+function apCopySum(){
+  var depts=apGetDepts(apAllRows);
+  var t='【應付總表】'+new Date().toLocaleString('zh-TW')+'\n總筆數：'+apAllRows.length+'，逾期：'+apAllRows.filter(function(r){return r.stat==='逾期';}).length+'\n\n';
+  AP_CURS.forEach(function(cur){
+    var total=apAllRows.reduce(function(s,r){return s+(r[cur.toLowerCase()]||0);},0);
+    if(!total)return;
+    t+=cur+' '+apFmtAmt(total,cur)+'\n';
+    depts.forEach(function(d){
+      var amt=apAllRows.filter(function(r){return r.dept===d;}).reduce(function(s,r){return s+(r[cur.toLowerCase()]||0);},0);
+      if(amt)t+='  '+d+': '+apFmtAmt(amt,cur)+'\n';
+    });
+  });
+  navigator.clipboard.writeText(t).then(function(){toast('📋 已複製至剪貼簿','#0369a1');});
+}
 </script>
 </body>
 </html>
